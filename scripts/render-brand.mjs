@@ -1,7 +1,7 @@
 /**
  * Renders the brand images: og.png, the PNG icons and favicon.ico.
  *
- * These are committed to public/ and are NOT part of `npm run build` — they
+ * These are committed to public/ and are NOT part of `npm run build`. They
  * change when the identity changes, not when the site rebuilds. Keeping them
  * out of the build means CI needs no browser and deploys stay fast.
  *
@@ -22,7 +22,7 @@ const publicDir = path.join(root, 'public');
 mkdirSync(publicDir, { recursive: true });
 
 const LIME = '#c6ff1a';
-const BLUE = '#002bff';
+const BLUE = '#1a2b9e'; // Deep cobalt, matching --secondary in index.css.
 const INK = '#0e0e10';
 const PAPER = '#f5f5f5';
 
@@ -77,7 +77,7 @@ const ogHtml = `<!doctype html>
       <div class="rule"></div>
     </div>
     <div class="bottom">
-      <p class="blurb">Pubs, clubs, social clubs and back rooms — where bands play to thirty
+      <p class="blurb">Pubs, clubs, social clubs and back rooms, where bands play to thirty
         people on a Tuesday. Those rooms are closing. We're here to keep them open.</p>
       <div class="stamp">NOT<br>FOR<br>PROFIT</div>
     </div>

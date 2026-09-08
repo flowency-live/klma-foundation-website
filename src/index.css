@@ -3,13 +3,13 @@
 /*
   Fonts are loaded from index.html with preconnect, not with an @import here.
   A CSS @import serialises the request behind the stylesheet, which delays the
-  hero type — the one thing on this page that must land fast.
+  hero type, which is the one thing on this page that must land fast.
 */
 
 /*
   IMPORTANT: every colour the markup uses must be mapped here.
   Tailwind v4 only generates utilities for tokens declared in @theme, so an
-  unmapped colour makes classes like `bg-primary` silently do nothing —
+  unmapped colour makes classes like `bg-primary` silently do nothing:
   no error, no warning, just the wrong page. Add the token here whenever
   you add a colour to :root below.
 */
@@ -30,7 +30,7 @@
 /*
   Single dark palette, deliberately small. There is no light mode: the
   identity is black, acid lime and electric blue, and a light variant would
-  be a different brand. Five colours is the whole system — resist adding a
+  be a different brand. Five colours is the whole system, so resist adding a
   sixth without a reason you can say out loud.
 */
 :root {
@@ -38,7 +38,7 @@
   --foreground: 0 0% 96%;
   --border: 0 0% 30%;
 
-  /* Acid lime — the shout colour. */
+  /* Acid lime, the shout colour. */
   --primary: 75 100% 55%;
   /*
     Deep cobalt for the invitation panel. NOT a pure electric blue: at
@@ -78,7 +78,7 @@
     background: hsl(var(--primary));
   }
 
-  /* Visible keyboard focus everywhere — the brand is high contrast, so use it. */
+  /* Visible keyboard focus everywhere. The brand is high contrast, so use it. */
   :focus-visible {
     outline: 3px solid hsl(var(--primary));
     outline-offset: 3px;
@@ -128,7 +128,7 @@
 
   - sm and up (>=640px): TWO lines, "Keep LIVE" / "Music ALIVE.". Set in
     Bricolage Grotesque ExtraBold at .02em tracking, "Music ALIVE." measures
-    7.446x the font size — measured in the browser, because Bricolage is a
+    7.446x the font size, measured in the browser, because Bricolage is a
     variable font whose optical-size axis makes a single-size measurement
     unreliable. So font-size x 7.446 must stay under the container width.
     11.9vw satisfies that at every width from 640px up with ~4% headroom, and

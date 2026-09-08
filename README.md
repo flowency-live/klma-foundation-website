@@ -1,4 +1,4 @@
-# KLMA Foundation — holding page
+# KLMA Foundation holding page
 
 A single-page site for the KLMA Foundation, a not-for-profit forming to protect grassroots
 live music. It says who we are, what we believe, and collects email addresses from people
@@ -44,22 +44,22 @@ amplify.yml             AWS Amplify build spec.
 
 ## Things worth knowing before you change something
 
-**Changing the domain, title or description** — edit `src/site.config.ts` and nothing else.
+**Changing the domain, title or description.** Edit `src/site.config.ts` and nothing else.
 `index.html` uses `%SITE_*%` placeholders that are substituted at build time, and
 `robots.txt` / `sitemap.xml` / `site.webmanifest` are generated from the same file. A
 placeholder the config doesn't define fails the build rather than shipping a literal
 `%SITE_URL%` into a canonical tag.
 
-**Adding a colour** — add the CSS variable in `:root` _and_ map it in the `@theme inline`
+**Adding a colour.** Add the CSS variable in `:root` _and_ map it in the `@theme inline`
 block above it. Tailwind v4 only generates utilities for tokens declared in `@theme`, so an
 unmapped colour makes `bg-whatever` silently do nothing: no error, no warning, just a
 section that renders in the wrong colour. This has already happened once on this page.
 
-**Changing the hero copy** — the hero must stay two lines from 640px up. `.hero-title`
+**Changing the hero copy.** The hero must stay two lines from 640px up. `.hero-title`
 carries the measured constraint and the arithmetic behind it. Re-measure if you change the
 words; don't just eyeball it on your own screen.
 
-**Re-rendering `og.png` or the icons** — these are committed, not built:
+**Re-rendering `og.png` or the icons.** These are committed, not built:
 
 ```bash
 npm i -D playwright && npx playwright install chromium
@@ -72,7 +72,7 @@ builds, and CI has no reason to download a browser.
 **The join address matters.** The button is a `mailto:` to `site.contactEmail`. If that
 address does not reach a real inbox, the page silently collects nothing. When you want a
 proper form, replace `src/components/signup-cta.tsx` with one that POSTs to a Lambda
-Function URL publishing to SNS — nothing else on the page needs to change.
+Function URL publishing to SNS. Nothing else on the page needs to change.
 
 ## Scripts
 
@@ -86,4 +86,4 @@ Function URL publishing to SNS — nothing else on the page needs to change.
 
 ## Licence
 
-MIT — see [LICENSE](./LICENSE).
+MIT. See [LICENSE](./LICENSE).

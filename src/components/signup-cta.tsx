@@ -4,7 +4,7 @@ import { site } from '@/site.config';
  * Join CTA.
  *
  * Deliberately a mailto link, not a form. A form needs somewhere to POST to,
- * and there is no backend yet — a form that silently discards addresses is
+ * and there is no backend yet. A form that silently discards addresses is
  * worse than no form. This gets the page live today and collects real
  * addresses in a real inbox.
  *

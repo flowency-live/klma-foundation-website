@@ -3,7 +3,7 @@
  * robots.txt, sitemap.xml and site.webmanifest.
  *
  * Runs as part of `npm run build`, so these can never drift from the config.
- * Do not hand-edit the generated files — your change will be overwritten.
+ * Do not hand-edit the generated files. Your change will be overwritten.
  *
  * Brand images (og.png, favicons) are NOT generated here: they change when
  * the identity changes, not when the site builds. See scripts/render-brand.mjs.
@@ -40,7 +40,7 @@ const site = {
 
 if (site.url.endsWith('/')) {
   throw new Error(
-    'site.url must not have a trailing slash — the generated URLs assume it does not.',
+    'site.url must not have a trailing slash. The generated URLs assume it does not.',
   );
 }
 

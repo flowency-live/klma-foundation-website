@@ -95,7 +95,7 @@ export default function App() {
             </h1>
             <div className="mt-14 flex max-w-[850px] flex-col gap-7 sm:mt-16 sm:flex-row sm:items-end sm:justify-between">
               <p className="max-w-[480px] text-[1.08rem] leading-[1.38] sm:text-[1.2rem]">
-                Pubs, clubs, social clubs and back rooms — where bands play to thirty people on a
+                Pubs, clubs, social clubs and back rooms, where bands play to thirty people on a
                 Tuesday. Those rooms are closing. We&rsquo;re here to keep them open.
               </p>
               <div className="flex shrink-0 items-center gap-4 font-label text-[.64rem] uppercase tracking-[.14em]">
@@ -160,7 +160,7 @@ export default function App() {
                 strange and unproven. A room where the regulars make space.
               </p>
               <p className="text-[.98rem] leading-[1.45]">
-                KLMA Foundation is forming to back those rooms — the places that make a local music
+                KLMA Foundation is forming to back those rooms. The places that make a local music
                 scene feel like a scene.
               </p>
             </div>

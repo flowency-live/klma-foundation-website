@@ -2,7 +2,7 @@
  * Single source of truth for anything that changes when the site moves,
  * gets renamed, or goes live on a different domain.
  *
- * Change the domain HERE and nowhere else — index.html, the sitemap,
+ * Change the domain HERE and nowhere else. index.html, the sitemap,
  * robots.txt and the OG tags are all generated from these values by
  * `npm run assets`.
  */
@@ -18,9 +18,9 @@ export const site = {
    * Used verbatim in <title>, meta description and OG tags.
    * Keep it under ~155 characters so search engines don't truncate it.
    */
-  title: 'KLMA Foundation — Keep LIVE Music ALIVE',
+  title: 'KLMA Foundation: Keep LIVE Music ALIVE',
   description:
-    'A not-for-profit forming to protect grassroots live music — the pubs, clubs and back rooms where bands play to thirty people on a Tuesday.',
+    'A not-for-profit forming to protect grassroots live music: the pubs, clubs and back rooms where bands play to thirty people on a Tuesday.',
 
   /** The one line that must never be shortened or paraphrased. */
   strapline: 'Keep LIVE Music ALIVE',
@@ -30,7 +30,7 @@ export const site = {
 
     This is the address the public sees, and it must stay a klma.foundation
     one. It is an ALIAS: mail to it forwards to hey@bndy.co.uk, which is where
-    it is actually read. Set that forwarding up before going live — a mailto to
+    it is actually read. Set that forwarding up before going live, because a mailto to
     an address nobody reads is the one way this page can fail silently.
 
     Do not put the bndy address here. A mailto: exposes its target in the href,

@@ -26,7 +26,7 @@ First build takes about two minutes and gives you a URL like
 | ----------------------------------------------------------------------------------------------- | ------------- | ------------- |
 | `</^[^.]+$\|\.(?!(css\|gif\|ico\|jpg\|js\|png\|txt\|svg\|woff2?\|xml\|webmanifest)$)([^.]+$)/>` | `/index.html` | 200 (Rewrite) |
 
-That regex is Amplify's own SPA preset — it is in the console's dropdown as
+That regex is Amplify's own SPA preset, and it is in the console's dropdown as
 "Single page application", so pick that rather than typing it. Without it, anything other
 than `/` returns 404.
 
@@ -38,7 +38,7 @@ than `/` returns 404.
 - If it is still at your registrar, Amplify shows you the CNAME and validation records to
   add there.
 
-Certificate issuance takes 15–30 minutes. Add `www` as a subdomain in the same screen and
+Certificate issuance takes 15 to 30 minutes. Add `www` as a subdomain in the same screen and
 Amplify will redirect it to the apex for you.
 
 ## 4. Redirect the other three domains
@@ -65,7 +65,7 @@ You want `301` and `location: https://klma.foundation/`.
 
 **This is the one thing that will silently break the page if you skip it.**
 
-The button opens a mail to `join@klma.foundation`. That address is an alias — it must
+The button opens a mail to `join@klma.foundation`. That address is an alias, and it must
 forward to **hey@bndy.co.uk**, which is where it actually gets read.
 
 It has to work this way round. A `mailto:` link exposes its target in the href, on hover,
@@ -74,11 +74,11 @@ everyone. Forwarding at the mail layer is invisible to the visitor.
 
 Pick whichever is least work for you:
 
-| Route                       | Cost | Effort                                                              |
-| --------------------------- | ---- | ------------------------------------------------------------------- |
-| Google Workspace domain alias | Free (if bndy is already on Workspace) | Admin console → Domains → add `klma.foundation` as an alias domain. Best option if it applies. |
-| ImprovMX                    | Free | Add two MX records and a TXT. Five minutes, no AWS involved.          |
-| Amazon SES receipt rule     | Pennies | Verify the domain, receipt rule → SNS or Lambda → forward. AWS-native, but ~30 minutes for one alias. |
+| Route                         | Cost                                   | Effort                                                                                                     |
+| ----------------------------- | -------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| Google Workspace domain alias | Free (if bndy is already on Workspace) | Admin console → Domains → add `klma.foundation` as an alias domain. Best option if it applies.             |
+| ImprovMX                      | Free                                   | Add two MX records and a TXT. Five minutes, no AWS involved.                                               |
+| Amazon SES receipt rule       | Pennies                                | Verify the domain, receipt rule → SNS or Lambda → forward. AWS-native, but about 30 minutes for one alias. |
 
 **Then check your reply address.** Replying from `hey@bndy.co.uk` puts the bndy address in
 front of the person anyway, which defeats the point. Set up send-as for
@@ -97,12 +97,12 @@ CloudWatch RUM plugs into an Amplify app without touching the code.
 
 ## Changing things later
 
-**The domain, title, description or join address** — `src/site.config.ts`, nothing else.
+**The domain, title, description or join address.** `src/site.config.ts`, nothing else.
 `index.html`, `robots.txt`, `sitemap.xml` and the manifest are all generated from it.
 
-**Rolling back** — Amplify keeps every build. **Hosting → Deployments** → pick a previous
+**Rolling back.** Amplify keeps every build. **Hosting → Deployments** → pick a previous
 one → **Redeploy this version**.
 
-**When you want a real signup form** — replace `src/components/signup-cta.tsx` with a form
+**When you want a real signup form.** Replace `src/components/signup-cta.tsx` with a form
 that POSTs to a Lambda Function URL that publishes to your existing SNS topic. That is the
 whole change; the rest of the page does not care.
