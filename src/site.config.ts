@@ -25,6 +25,20 @@ export const site = {
   /** The one line that must never be shortened or paraphrased. */
   strapline: 'Keep LIVE Music ALIVE',
 
+  /*
+    Where the "I'm in" button sends people.
+
+    This is the address the public sees, and it must stay a klma.foundation
+    one. It is an ALIAS: mail to it forwards to hey@bndy.co.uk, which is where
+    it is actually read. Set that forwarding up before going live — a mailto to
+    an address nobody reads is the one way this page can fail silently.
+
+    Do not put the bndy address here. A mailto: exposes its target in the href,
+    on hover, and in the visitor's mail client; the forwarding has to happen at
+    the mail layer, where nobody sees it. See DEPLOY.md.
+  */
+  contactEmail: 'join@klma.foundation',
+
   locale: 'en_GB',
   themeColor: '#0e0e10',
 

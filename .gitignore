@@ -1,9 +1,7 @@
 node_modules/
 dist/
-.wrangler/
 
 # Local secrets. Never commit these.
-.dev.vars
 .env
 .env.local
 

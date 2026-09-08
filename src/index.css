@@ -40,8 +40,14 @@
 
   /* Acid lime — the shout colour. */
   --primary: 75 100% 55%;
-  /* Electric blue — the invitation panel. */
-  --secondary: 230 100% 50%;
+  /*
+    Deep cobalt for the invitation panel. NOT a pure electric blue: at
+    100% saturation and 50% lightness (#002BFF) it fights the lime and is
+    genuinely painful to look at next to it. Dropping lightness to 36% and
+    saturation to 72% keeps the panel loud without the retina burn, and
+    white text on it clears WCAG AA comfortably.
+  */
+  --secondary: 232 72% 36%;
 
   --app-font-display: 'Bricolage Grotesque', 'Arial Black', system-ui, sans-serif;
   --app-font-sans: 'Space Mono', ui-monospace, 'Courier New', monospace;

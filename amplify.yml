@@ -1,0 +1,24 @@
+# AWS Amplify Hosting build spec.
+#
+# Amplify reads this on every push to the connected branch: it installs, builds,
+# and serves everything in dist/ from its CDN. Nothing else to configure.
+version: 1
+frontend:
+  phases:
+    preBuild:
+      commands:
+        - npm ci
+    build:
+      commands:
+        - npm run build
+  artifacts:
+    baseDirectory: dist
+    files:
+      - '**/*'
+  cache:
+    paths:
+      - node_modules/**/*
+
+# Single-page app: every path must serve index.html rather than 404.
+# Amplify also needs this as a rewrite rule in the console (Hosting → Rewrites
+# and redirects); see DEPLOY.md. It is repeated here for whoever reads the repo.

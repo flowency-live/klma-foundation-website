@@ -1,7 +1,7 @@
 import { Mark } from '@/components/mark';
 import { Marquee } from '@/components/marquee';
 import { Reveal } from '@/components/reveal';
-import { SignupForm } from '@/components/signup-form';
+import { SignupCta } from '@/components/signup-cta';
 
 const principles = [
   {
@@ -241,7 +241,7 @@ export default function App() {
               <p className="max-w-[470px] text-[1.05rem] leading-[1.4]">
                 Founding members: local groups, venues, artists, people who turn up.
               </p>
-              <SignupForm />
+              <SignupCta />
             </Reveal>
           </div>
         </section>

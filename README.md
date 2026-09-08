@@ -16,24 +16,17 @@ npm install
 npm run dev          # page only, http://localhost:5173
 ```
 
-`npm run dev` serves the page with hot reload but **no `/api` routes** — those need the
-Workers runtime. When you are changing anything under `functions/`:
-
-```bash
-cp .dev.vars.example .dev.vars   # fill in IP_HASH_SALT and EXPORT_TOKEN
-npm run db:local                 # create the local D1 tables, once
-npm run dev:functions            # full site + API, http://localhost:8788
-```
+That is the whole development story. There is no backend to run: the site is static, and
+the "I'm in" button is a `mailto:` link.
 
 ## Stack
 
-| Piece     | Choice                       | Why                                                                     |
-| --------- | ---------------------------- | ----------------------------------------------------------------------- |
-| Build     | Vite + React 19 + TypeScript | One page, no router, no state library. It does not need them.           |
-| Styling   | Tailwind v4                  | Tokens in `src/index.css`; no config file needed in v4.                 |
-| Hosting   | Cloudflare Pages             | Free, fast from the UK, and the form needs a server function.           |
-| Signups   | Cloudflare D1                | The list is the asset. It lives in a database we own.                   |
-| Notifying | AWS SNS (optional)           | An email when someone joins. Off by default; the list works without it. |
+| Piece   | Choice                       | Why                                                              |
+| ------- | ---------------------------- | ---------------------------------------------------------------- |
+| Build   | Vite + React 19 + TypeScript | One page, no router, no state library. It does not need them.    |
+| Styling | Tailwind v4                  | Tokens in `src/index.css`; no config file needed in v4.          |
+| Hosting | AWS Amplify Hosting          | Connects to the repo, builds on push. No infrastructure code.    |
+| Signups | `mailto:` link               | No backend to run or pay for. Swap for a form when SNS is wired. |
 
 ## Repo map
 
@@ -42,15 +35,11 @@ src/
   site.config.ts        Domain, title, description. THE single source of truth.
   App.tsx               The whole page. Sections are inline; components are shared bits.
   index.css             Design tokens + the handful of effects Tailwind can't express.
-  components/           Mark, Marquee, Reveal, SignupForm, ErrorBoundary.
-functions/api/
-  subscribe.ts          POST /api/subscribe — validate, rate limit, store, notify.
-  export.ts             GET  /api/export — the list as CSV, behind a bearer token.
-schema.sql              D1 tables. Safe to re-run.
+  components/           Mark, Marquee, Reveal, SignupCta, ErrorBoundary.
 scripts/
   generate-assets.mjs   robots.txt, sitemap.xml, site.webmanifest. Runs in every build.
   render-brand.mjs      og.png and the icons. Run by hand when the brand changes.
-wrangler.toml           Cloudflare bindings. Secrets are NOT here.
+amplify.yml             AWS Amplify build spec.
 ```
 
 ## Things worth knowing before you change something
@@ -80,21 +69,20 @@ npm run brand
 Playwright is deliberately not a dependency; the brand changes far less often than the site
 builds, and CI has no reason to download a browser.
 
-**The signup form is real.** It posts to `/api/subscribe` and writes to D1. Don't test
-against production — use `npm run dev:functions`, which writes to a local database.
+**The join address matters.** The button is a `mailto:` to `site.contactEmail`. If that
+address does not reach a real inbox, the page silently collects nothing. When you want a
+proper form, replace `src/components/signup-cta.tsx` with one that POSTs to a Lambda
+Function URL publishing to SNS — nothing else on the page needs to change.
 
 ## Scripts
 
-| Command                 | What it does                                        |
-| ----------------------- | --------------------------------------------------- |
-| `npm run dev`           | Page only, hot reload, no API                       |
-| `npm run dev:functions` | Full site with working `/api` routes, local D1      |
-| `npm run build`         | Generate assets, typecheck, build to `dist/`        |
-| `npm run typecheck`     | Types for the app and the Pages Functions           |
-| `npm run format`        | Prettier, write                                     |
-| `npm run db:local`      | Apply `schema.sql` to the local D1                  |
-| `npm run db:remote`     | Apply `schema.sql` to the production D1             |
-| `npm run brand`         | Re-render `og.png` and the icons (needs Playwright) |
+| Command             | What it does                                        |
+| ------------------- | --------------------------------------------------- |
+| `npm run dev`       | Dev server, hot reload                              |
+| `npm run build`     | Generate assets, typecheck, build to `dist/`        |
+| `npm run typecheck` | Types                                               |
+| `npm run format`    | Prettier, write                                     |
+| `npm run brand`     | Re-render `og.png` and the icons (needs Playwright) |
 
 ## Licence
 
