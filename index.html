@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!--
+      Everything between %…% is substituted at build time from src/site.config.ts
+      by the htmlVars plugin in vite.config.ts. Change the values there, never here.
+    -->
+    <title>%SITE_TITLE%</title>
+    <meta name="description" content="%SITE_DESCRIPTION%" />
+    <link rel="canonical" href="%SITE_URL%/" />
+    <meta name="theme-color" content="%SITE_THEME_COLOR%" />
+    <meta name="robots" content="index, follow" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="%SITE_NAME%" />
+    <meta property="og:locale" content="%SITE_LOCALE%" />
+    <meta property="og:url" content="%SITE_URL%/" />
+    <meta property="og:title" content="%SITE_TITLE%" />
+    <meta property="og:description" content="%SITE_DESCRIPTION%" />
+    <meta property="og:image" content="%SITE_URL%/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Keep LIVE Music ALIVE — KLMA Foundation" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="%SITE_TITLE%" />
+    <meta name="twitter:description" content="%SITE_DESCRIPTION%" />
+    <meta name="twitter:image" content="%SITE_URL%/og.png" />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!--
+      Preconnect before the stylesheet request so the font handshake overlaps
+      the CSS download. The hero type is the page; it should not pop in late.
+    -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Space+Mono:wght@400;700&display=swap"
+    />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "KLMA Foundation",
+        "alternateName": "Keep LIVE Music ALIVE Foundation",
+        "url": "%SITE_URL%",
+        "logo": "%SITE_URL%/icon-512.png",
+        "description": "%SITE_DESCRIPTION%",
+        "foundingDate": "2026",
+        "areaServed": "GB",
+        "knowsAbout": ["Grassroots music venues", "Live music", "Independent artists"]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <noscript>
+      <div
+        style="
+          max-width: 40rem;
+          margin: 4rem auto;
+          padding: 0 1.5rem;
+          font-family: 'Space Mono', monospace;
+          color: #f5f5f5;
+        "
+      >
+        <p
+          style="
+            font-size: 0.7rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: #c6ff1a;
+          "
+        >
+          A foundation for what comes next
+        </p>
+        <h1 style="font-size: 3rem; line-height: 0.95; margin: 1rem 0">
+          Keep <span style="color: #c6ff1a">LIVE</span> Music
+          <span style="color: #c6ff1a">ALIVE.</span>
+        </h1>
+        <p style="line-height: 1.5">
+          KLMA Foundation is a not-for-profit forming to protect grassroots live music — the pubs,
+          clubs and back rooms where bands play to thirty people on a Tuesday.
+        </p>
+        <p style="line-height: 1.5">
+          This page needs JavaScript to let you join the mailing list. Turn it on, or email us and
+          we will add you by hand.
+        </p>
+      </div>
+    </noscript>
+
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

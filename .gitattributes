@@ -1,0 +1,9 @@
+# Normalise line endings so a Windows checkout and a Linux CI runner agree.
+# Without this, Prettier's format:check fails in CI on files committed with CRLF.
+* text=auto eol=lf
+
+# Binary — never touch these.
+*.png binary
+*.ico binary
+*.woff binary
+*.woff2 binary

@@ -1,0 +1,311 @@
+@import 'tailwindcss';
+
+/*
+  Fonts are loaded from index.html with preconnect, not with an @import here.
+  A CSS @import serialises the request behind the stylesheet, which delays the
+  hero type — the one thing on this page that must land fast.
+*/
+
+/*
+  IMPORTANT: every colour the markup uses must be mapped here.
+  Tailwind v4 only generates utilities for tokens declared in @theme, so an
+  unmapped colour makes classes like `bg-primary` silently do nothing —
+  no error, no warning, just the wrong page. Add the token here whenever
+  you add a colour to :root below.
+*/
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-border: hsl(var(--border));
+  --color-primary: hsl(var(--primary));
+  --color-secondary: hsl(var(--secondary));
+
+  --font-sans: var(--app-font-sans);
+  --font-display: var(--app-font-display);
+  --font-mono: var(--app-font-mono);
+
+  --radius: 0px;
+}
+
+/*
+  Single dark palette, deliberately small. There is no light mode: the
+  identity is black, acid lime and electric blue, and a light variant would
+  be a different brand. Five colours is the whole system — resist adding a
+  sixth without a reason you can say out loud.
+*/
+:root {
+  --background: 240 6% 6%;
+  --foreground: 0 0% 96%;
+  --border: 0 0% 30%;
+
+  /* Acid lime — the shout colour. */
+  --primary: 75 100% 55%;
+  /* Electric blue — the invitation panel. */
+  --secondary: 230 100% 50%;
+
+  --app-font-display: 'Bricolage Grotesque', 'Arial Black', system-ui, sans-serif;
+  --app-font-sans: 'Space Mono', ui-monospace, 'Courier New', monospace;
+  --app-font-mono: 'Space Mono', ui-monospace, 'Courier New', monospace;
+
+  color-scheme: dark;
+}
+
+@layer base {
+  * {
+    border-color: hsl(var(--border));
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background: hsl(var(--background));
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    margin: 0;
+    min-width: 320px;
+  }
+
+  ::selection {
+    color: hsl(var(--background));
+    background: hsl(var(--primary));
+  }
+
+  /* Visible keyboard focus everywhere — the brand is high contrast, so use it. */
+  :focus-visible {
+    outline: 3px solid hsl(var(--primary));
+    outline-offset: 3px;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--app-font-display);
+    font-weight: 800;
+  }
+
+  .font-label {
+    font-family: var(--app-font-mono);
+  }
+}
+
+.klma-page {
+  position: relative;
+  overflow-x: clip;
+  background: hsl(var(--background));
+}
+
+/* Film-grain overlay. Sits above everything but never eats clicks. */
+.klma-page::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0.055;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 140 140' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.58'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+}
+
+.hero-grid {
+  background-image:
+    linear-gradient(hsl(var(--foreground) / 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, hsl(var(--foreground) / 0.08) 1px, transparent 1px);
+  background-size: 42px 42px;
+}
+
+/*
+  Hero sizing is a measured constraint, not a taste call.
+
+  Two regimes, because the design wants different things at each size:
+
+  - sm and up (>=640px): TWO lines, "Keep LIVE" / "Music ALIVE.". Set in
+    Bricolage Grotesque ExtraBold at .02em tracking, "Music ALIVE." measures
+    7.446x the font size — measured in the browser, because Bricolage is a
+    variable font whose optical-size axis makes a single-size measurement
+    unreliable. So font-size x 7.446 must stay under the container width.
+    11.9vw satisfies that at every width from 640px up with ~4% headroom, and
+    11.7rem is where it stops, because the container caps at 1500 - 96 = 1404px
+    and 1404 / 7.446 = 188px.
+
+  - Below 640px: THREE lines, "Keep LIVE" / "Music" / "ALIVE.", which is what
+    the mobile design calls for. Bigger type, natural wrap. 14vw keeps "Keep LIVE" on one row down to 320px.
+
+  If you change the hero copy, re-measure. Do not add text-wrap: balance: the
+  breaks are set explicitly with <br> and balance will overrule them.
+*/
+.hero-title {
+  font-size: clamp(3.5rem, 11.9vw, 11.7rem);
+  line-height: 0.92;
+  letter-spacing: 0.02em;
+}
+
+@media (max-width: 639px) {
+  .hero-title {
+    font-size: clamp(2.6rem, 14vw, 8rem);
+  }
+}
+
+.hero-title em {
+  position: relative;
+  display: inline-block;
+  color: hsl(var(--primary));
+  font-style: normal;
+  letter-spacing: 0.02em;
+}
+
+/* The hand-drawn underline under LIVE and ALIVE. */
+.hero-title em::after {
+  content: '';
+  position: absolute;
+  height: 0.07em;
+  left: 0.05em;
+  right: -0.02em;
+  bottom: -0.02em;
+  background: hsl(var(--primary));
+  transform: rotate(-2.5deg);
+  transform-origin: left center;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 {
+  transition-delay: 0.12s;
+}
+.reveal-delay-2 {
+  transition-delay: 0.24s;
+}
+.reveal-delay-3 {
+  transition-delay: 0.36s;
+}
+
+/*
+  Marquee: four copies of the phrase translated by -50%, so copies 3-4 take
+  over exactly where copies 1-2 leave off. Change the copy count in
+  marquee.tsx and this percentage must change with it.
+*/
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 26s linear infinite;
+}
+
+.marquee-track.reverse {
+  animation-direction: reverse;
+  animation-duration: 32s;
+}
+
+.marquee-word {
+  display: flex;
+  align-items: center;
+  gap: 2.6rem;
+  padding-right: 2.6rem;
+  white-space: nowrap;
+}
+
+.marquee-word::after {
+  content: '✳';
+  color: hsl(var(--secondary));
+  font-size: 0.7em;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.stamp {
+  transform: rotate(-7deg);
+  border: 2px solid currentColor;
+}
+
+.stamp::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 1px solid currentColor;
+}
+
+.principle-row {
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.principle-row:hover {
+  background: hsl(var(--foreground));
+  color: hsl(var(--background));
+}
+
+.principle-row:hover .principle-index {
+  color: hsl(var(--secondary));
+}
+
+.form-field {
+  border-bottom: 2px solid hsl(var(--foreground));
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.form-field:focus-within {
+  border-color: hsl(var(--primary));
+  background: hsl(var(--foreground) / 0.12);
+}
+
+.arrow-link {
+  transition:
+    gap 0.25s ease,
+    color 0.25s ease;
+}
+
+.arrow-link:hover {
+  gap: 1rem;
+  color: hsl(var(--primary));
+}
+
+@media (max-width: 767px) {
+  .hero-grid {
+    background-size: 26px 26px;
+  }
+
+  .marquee-word {
+    gap: 1.6rem;
+    padding-right: 1.6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

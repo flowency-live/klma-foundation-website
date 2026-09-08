@@ -1,0 +1,42 @@
+{
+  "name": "klma-foundation",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Holding page for the KLMA Foundation \u2014 a not-for-profit forming to protect grassroots live music.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run assets && tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "assets": "node scripts/generate-assets.mjs",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p functions/tsconfig.json",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "db:local": "wrangler d1 execute klma-signups --local --file=./schema.sql",
+    "db:remote": "wrangler d1 execute klma-signups --remote --file=./schema.sql",
+    "dev:functions": "npm run build && wrangler pages dev dist",
+    "deploy": "npm run build && wrangler pages deploy dist",
+    "brand": "node scripts/render-brand.mjs"
+  },
+  "dependencies": {
+    "react": "19.1.0",
+    "react-dom": "19.1.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20260908.1",
+    "@tailwindcss/vite": "^4.3.3",
+    "@types/node": "^22.10.2",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^5.1.0",
+    "prettier": "^3.4.2",
+    "tailwindcss": "^4.3.3",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.6",
+    "wrangler": "^4.129.1"
+  }
+}

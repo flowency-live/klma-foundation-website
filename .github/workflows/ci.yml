@@ -1,0 +1,51 @@
+name: CI
+
+# Cloudflare Pages builds and deploys on push by itself. This workflow exists
+# to fail loudly BEFORE that happens, so a type error or a formatting drift
+# shows up on the pull request rather than on the live site.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Format check
+        run: npm run format:check
+
+      - name: Typecheck (app and Pages Functions)
+        run: npm run typecheck
+
+      - name: Build
+        run: npm run build
+
+      - name: Fail if the build changed a generated file
+        # robots.txt, sitemap.xml and site.webmanifest are generated from
+        # src/site.config.ts. If the build changes them, someone edited the
+        # output instead of the config, or forgot to commit the regenerated file.
+        run: |
+          if ! git diff --quiet -- public/; then
+            echo "::error::Generated files in public/ are out of date. Run 'npm run assets' and commit the result."
+            git diff --stat -- public/
+            exit 1
+          fi
