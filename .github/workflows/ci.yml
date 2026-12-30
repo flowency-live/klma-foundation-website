@@ -33,7 +33,7 @@ jobs:
       - name: Format check
         run: npm run format:check
 
-      - name: Typecheck (app and Pages Functions)
+      - name: Typecheck
         run: npm run typecheck
 
       - name: Build

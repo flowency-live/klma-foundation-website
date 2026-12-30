@@ -2,7 +2,7 @@
 
 Static site, AWS Amplify Hosting, connected to GitHub. Push to `main` and it goes live.
 
-There is no backend, no database and no infrastructure to define. The "I'm in" button is a
+There is no backend, no database and no infrastructure to define. The "Email us" button is a
 `mailto:` link, so signups land in an inbox rather than a service you have to run.
 
 ---
@@ -102,7 +102,3 @@ CloudWatch RUM plugs into an Amplify app without touching the code.
 
 **Rolling back.** Amplify keeps every build. **Hosting → Deployments** → pick a previous
 one → **Redeploy this version**.
-
-**When you want a real signup form.** Replace `src/components/signup-cta.tsx` with a form
-that POSTs to a Lambda Function URL that publishes to your existing SNS topic. That is the
-whole change; the rest of the page does not care.

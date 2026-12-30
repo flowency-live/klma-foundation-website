@@ -1,9 +1,9 @@
 {
   "name": "klma-foundation",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
-  "description": "Holding page for the KLMA Foundation \u2014 a not-for-profit forming to protect grassroots live music.",
+  "description": "The KLMA Foundation website.",
   "license": "MIT",
   "engines": {
     "node": ">=20"
@@ -16,20 +16,12 @@
     "typecheck": "tsc --noEmit",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "brand": "node scripts/render-brand.mjs"
-  },
-  "dependencies": {
-    "react": "19.1.0",
-    "react-dom": "19.1.0"
+    "brand": "node scripts/render-brand.mjs",
+    "map": "node scripts/render-map.mjs"
   },
   "devDependencies": {
-    "@tailwindcss/vite": "^4.3.3",
     "@types/node": "^22.10.2",
-    "@types/react": "^19.2.0",
-    "@types/react-dom": "^19.2.0",
-    "@vitejs/plugin-react": "^5.1.0",
     "prettier": "^3.4.2",
-    "tailwindcss": "^4.3.3",
     "typescript": "~5.9.3",
     "vite": "^7.3.6"
   }

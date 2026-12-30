@@ -1,11 +1,11 @@
 {
   "name": "KLMA Foundation",
   "short_name": "KLMA",
-  "description": "A not-for-profit forming to protect grassroots live music: the pubs, clubs and back rooms where bands play to thirty people on a Tuesday.",
+  "description": "KLMA Foundation is here to keep small live music venues open: pubs, clubs, social clubs and back rooms across the UK.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0e0e10",
-  "theme_color": "#0e0e10",
+  "background_color": "#0b0b0b",
+  "theme_color": "#0b0b0b",
   "icons": [
     {
       "src": "/icon-192.png",

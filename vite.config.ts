@@ -1,11 +1,29 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import react from '@vitejs/plugin-react';
-import tailwindcss from '@tailwindcss/vite';
 import { defineConfig, type Plugin } from 'vite';
 
 import { site } from './src/site.config';
+
+/** What the foot of the page says about the company. */
+function companyLine(): string {
+  const { registered } = site;
+  if (!registered) return `${site.name} is registering as a community interest company (CIC).`;
+  const { companyName, number, registeredIn, office } = registered;
+  return `${companyName} is a limited company and a community interest company, registered in ${registeredIn}. Company number ${number}. Registered office: ${office}.`;
+}
+
+/** Opens an email that is ready to fill in. */
+function joinLink(): string {
+  const body = [
+    "I'd like to hear what happens next with KLMA Foundation.",
+    '',
+    'Name:',
+    'Where you are:',
+    'Venue, band or someone who turns up:',
+  ].join('\r\n');
+  return `mailto:${site.contactEmail}?subject=${encodeURIComponent('KLMA Foundation')}&amp;body=${encodeURIComponent(body)}`;
+}
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 
@@ -26,6 +44,12 @@ function htmlVars(): Plugin {
     SITE_DESCRIPTION: site.description,
     SITE_LOCALE: site.locale,
     SITE_THEME_COLOR: site.themeColor,
+    SITE_EMAIL: site.contactEmail,
+    SITE_JOIN_LINK: joinLink(),
+    SITE_COMPANY: companyLine(),
+    SITE_BNDY_LINE: site.registered
+      ? 'Run by KLMA Foundation.'
+      : 'Once it is registered, KLMA Foundation will run bndy.',
   };
 
   return {
@@ -49,7 +73,7 @@ function htmlVars(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [react(), tailwindcss(), htmlVars()],
+  plugins: [htmlVars()],
   resolve: {
     alias: {
       '@': path.resolve(root, 'src'),
@@ -58,14 +82,5 @@ export default defineConfig({
   build: {
     outDir: 'dist',
     emptyOutDir: true,
-    // The whole site is one page; a chunk-splitting strategy would only add
-    // round trips. Warn late so the build stays quiet unless something grows.
-    chunkSizeWarningLimit: 800,
-  },
-  server: {
-    port: 5173,
-    // `npm run dev` serves the page only. The /api routes need Workers, so
-    // use `npm run dev:functions` when you are changing anything in functions/.
-    open: false,
   },
 });

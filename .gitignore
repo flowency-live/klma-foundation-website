@@ -14,3 +14,4 @@ Thumbs.db
 # Logs
 *.log
 npm-debug.log*
+public/favicon-32.png

@@ -20,13 +20,13 @@ export const site = {
    */
   title: 'KLMA Foundation: Keep LIVE Music ALIVE',
   description:
-    'A not-for-profit forming to protect grassroots live music: the pubs, clubs and back rooms where bands play to thirty people on a Tuesday.',
+    'KLMA Foundation is here to keep small live music venues open: pubs, clubs, social clubs and back rooms across the UK.',
 
   /** The one line that must never be shortened or paraphrased. */
   strapline: 'Keep LIVE Music ALIVE',
 
   /*
-    Where the "I'm in" button sends people.
+    Where the "Email us" button sends people.
 
     This is the address the public sees, and it must stay a klma.foundation
     one. It is an ALIAS: mail to it forwards to hey@bndy.co.uk, which is where
@@ -40,7 +40,22 @@ export const site = {
   contactEmail: 'join@klma.foundation',
 
   locale: 'en_GB',
-  themeColor: '#0e0e10',
+  themeColor: '#0b0b0b',
+
+  /**
+   * The registered company. Leave it null until Companies House has registered
+   * the CIC. Then fill in all four: the foot of the page changes by itself. A
+   * company must show these on its website (Company, LLP and Business Names and
+   * Trading Disclosures Regulations 2015, regulation 25).
+   */
+  registered: null as null | {
+    /** The exact name on the certificate. */
+    companyName: string;
+    number: string;
+    /** The part of the UK, such as 'England and Wales'. */
+    registeredIn: string;
+    office: string;
+  },
 
   /** Domains that 301 to `url`. Documented in DEPLOY.md, enforced in Cloudflare. */
   redirectDomains: ['klma.co.uk', 'keeplivemusicalive.co.uk', 'keepinglivemusicalive.co.uk'],

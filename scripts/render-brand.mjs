@@ -21,80 +21,35 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const publicDir = path.join(root, 'public');
 mkdirSync(publicDir, { recursive: true });
 
-const LIME = '#c6ff1a';
-const BLUE = '#1a2b9e'; // Deep cobalt, matching --secondary in index.css.
-const INK = '#0e0e10';
-const PAPER = '#f5f5f5';
+const YELLOW = '#ffd60a';
+const INK = '#0b0b0b';
+const data = (file, type) =>
+  `data:${type};base64,${readFileSync(path.join(publicDir, file)).toString('base64')}`;
 
-const FONTS =
-  'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&family=Space+Mono:wght@400;700&display=block';
+const BASE = `
+  @font-face { font-family: Archivo; font-weight: 400 700; src: url(${data('fonts/archivo-400-700.woff2', 'font/woff2')}); }
+  * { margin: 0; box-sizing: border-box; }
+  body { background: ${INK}; color: #fff; font-family: Archivo; font-weight: 700; overflow: hidden; }
+  .stamp { display: grid; justify-items: center; width: max-content; border: .11em solid ${YELLOW};
+           border-radius: .22em; outline: .035em solid ${YELLOW}; outline-offset: -.23em;
+           line-height: 1.02; letter-spacing: -.035em; white-space: nowrap; }
+  b { color: ${YELLOW}; }`;
 
-/** The 1200×630 card that shows up in Slack, WhatsApp, LinkedIn and X. */
-const ogHtml = `<!doctype html>
-<html><head><meta charset="utf-8"><link rel="stylesheet" href="${FONTS}">
-<style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    width: 1200px; height: 630px; background: ${INK}; color: ${PAPER};
-    font-family: 'Space Mono', monospace; overflow: hidden; position: relative;
-    background-image:
-      linear-gradient(rgba(245,245,245,.07) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(245,245,245,.07) 1px, transparent 1px);
-    background-size: 42px 42px;
-  }
-  .frame { position: absolute; inset: 40px; border: 2px solid ${PAPER}; padding: 44px 48px;
-           display: flex; flex-direction: column; justify-content: space-between; }
-  .top { display: flex; align-items: center; justify-content: space-between; }
-  .mark { display: flex; align-items: center; gap: 14px; }
-  .mark .box { width: 46px; height: 46px; border: 3px solid ${PAPER}; display: grid;
-               place-items: center; font-family: 'Bricolage Grotesque', sans-serif;
-               font-weight: 800; font-size: 30px; line-height: 1; }
-  .mark .name { font-size: 13px; font-weight: 700; letter-spacing: .16em; line-height: 1.15; }
-  .kicker { font-size: 13px; letter-spacing: .18em; text-transform: uppercase; color: ${LIME}; }
-  .middle .kicker { display: block; margin-bottom: 18px; }
-  h1 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 118px;
-       line-height: .9; letter-spacing: .01em; }
-  h1 .hit { color: ${LIME}; position: relative; display: inline-block; }
-  h1 .hit::after { content: ''; position: absolute; left: .04em; right: -.02em; bottom: -.03em;
-                   height: .07em; background: ${LIME}; transform: rotate(-2.2deg);
-                   transform-origin: left center; }
-  .bottom { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; }
-  .blurb { font-size: 18px; line-height: 1.45; max-width: 640px; }
-  .stamp { width: 118px; height: 118px; flex: none; border: 2px solid ${LIME}; color: ${LIME};
-           display: grid; place-items: center; text-align: center; font-size: 12px;
-           font-weight: 700; letter-spacing: .12em; line-height: 1.3; transform: rotate(-7deg); }
-  .rule { height: 10px; background: ${BLUE}; margin: 30px 0 0; }
-</style></head>
-<body>
-  <div class="frame">
-    <div class="top">
-      <div class="mark"><span class="box">K</span><span class="name">KLMA<br>FOUNDATION</span></div>
-      <span class="kicker">Forming 2026</span>
-    </div>
-    <div class="middle">
-      <span class="kicker">A foundation for what comes next</span>
-      <h1>Keep <span class="hit">LIVE</span><br>Music <span class="hit">ALIVE.</span></h1>
-      <div class="rule"></div>
-    </div>
-    <div class="bottom">
-      <p class="blurb">Pubs, clubs, social clubs and back rooms, where bands play to thirty
-        people on a Tuesday. Those rooms are closing. We're here to keep them open.</p>
-      <div class="stamp">NOT<br>FOR<br>PROFIT</div>
-    </div>
-  </div>
-</body></html>`;
+/** The 1200x630 card that WhatsApp, Facebook and LinkedIn show for a link. */
+const ogHtml = `<!doctype html><meta charset="utf-8"><style>${BASE}
+  img { position: absolute; right: 64px; top: 30px; height: 570px; }
+  .stamp { position: absolute; left: 60px; top: 150px; font-size: 96px; padding: .3em .42em .34em; rotate: -5deg; }
+  p { position: absolute; left: 64px; bottom: 56px; font-size: 38px; letter-spacing: -.02em; }
+</style><img src="${data('map.svg', 'image/svg+xml')}">
+<div class="stamp"><span>Keep <b>LIVE</b></span><span>Music <b>ALIVE</b></span></div>
+<p>KLMA Foundation</p>`;
 
-/** Square app icon. Lime ground so it survives a dark browser tab or home screen. */
-const iconHtml = (size) => `<!doctype html>
-<html><head><meta charset="utf-8"><link rel="stylesheet" href="${FONTS}">
-<style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { width: ${size}px; height: ${size}px; background: ${LIME}; display: grid;
-         place-items: center; overflow: hidden; }
-  span { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; color: ${INK};
-         font-size: ${Math.round(size * 0.72)}px; line-height: 1;
-         transform: translateY(${Math.round(size * 0.015)}px); }
-</style></head><body><span>K</span></body></html>`;
+/** The square icon: a stamped K. */
+const iconHtml = (size) => `<!doctype html><meta charset="utf-8"><style>${BASE}
+  body { width: ${size}px; height: ${size}px; display: grid; place-items: center; }
+  .k { display: grid; place-items: center; width: 74%; height: 74%; border: ${size * 0.07}px solid ${YELLOW};
+       border-radius: 19%; color: ${YELLOW}; font-size: ${size * 0.56}px; line-height: 1; rotate: -5deg; }
+</style><span class="k">K</span>`;
 
 const { chromium } = await import('playwright').catch(() => {
   console.error(
