@@ -73,7 +73,7 @@ h2 {
   text-wrap: balance;
 }
 
-.big + p {
+.big + p:not(.actions) {
   margin-top: 16px;
 }
 
@@ -307,9 +307,12 @@ footer p {
   max-width: 44em;
 }
 
+footer a + a {
+  margin-left: 20px;
+}
+
 footer a {
   display: inline-block;
-  margin-right: 20px;
   padding-block: 10px;
   text-underline-offset: 4px;
 }
@@ -354,7 +357,6 @@ footer a {
   }
 
   footer a {
-    margin: 0 0 0 20px;
     padding-block: 0;
   }
 }
