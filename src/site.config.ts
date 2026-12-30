@@ -43,8 +43,7 @@ export const site = {
   themeColor: '#0b0b0b',
 
   /**
-   * The registered company. Leave it null until Companies House has registered
-   * the CIC. Then fill in all four: the foot of the page changes by itself. A
+   * The registered company, for the foot of the page. Null shows nothing. A
    * company must show these on its website (Company, LLP and Business Names and
    * Trading Disclosures Regulations 2015, regulation 25).
    */

@@ -21,11 +21,10 @@ public/map.svg          The venues on bndy, drawn by `npm run map`.
 scripts/                generate-assets (every build), render-map and render-brand (by hand).
 ```
 
-## When the CIC is registered
+## Company details
 
-Fill in `registered` in `src/site.config.ts`. The foot of the page then shows the company name,
-number and registered office, and the bndy line changes to "Run by KLMA Foundation." A company
-must show these details on its website.
+Fill in `registered` in `src/site.config.ts` to show the company name, number and registered office
+at the foot of the page. A company must show these on its website.
 
 ## Things to know
 

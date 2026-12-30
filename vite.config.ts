@@ -8,9 +8,9 @@ import { site } from './src/site.config';
 /** What the foot of the page says about the company. */
 function companyLine(): string {
   const { registered } = site;
-  if (!registered) return `${site.name} is registering as a community interest company (CIC).`;
+  if (!registered) return '';
   const { companyName, number, registeredIn, office } = registered;
-  return `${companyName} is a limited company and a community interest company, registered in ${registeredIn}. Company number ${number}. Registered office: ${office}.`;
+  return `<p>${companyName} is a limited company and a community interest company, registered in ${registeredIn}. Company number ${number}. Registered office: ${office}.</p>`;
 }
 
 /** Opens an email that is ready to fill in. */
@@ -47,9 +47,6 @@ function htmlVars(): Plugin {
     SITE_EMAIL: site.contactEmail,
     SITE_JOIN_LINK: joinLink(),
     SITE_COMPANY: companyLine(),
-    SITE_BNDY_LINE: site.registered
-      ? 'Run by KLMA Foundation.'
-      : 'Once it is registered, KLMA Foundation will run bndy.',
   };
 
   return {
