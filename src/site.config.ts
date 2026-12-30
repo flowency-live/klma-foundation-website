@@ -20,7 +20,7 @@ export const site = {
    */
   title: 'KLMA Foundation: Keep LIVE Music ALIVE',
   description:
-    'KLMA Foundation is here to keep small live music venues open: pubs, clubs, social clubs and back rooms across the UK.',
+    'KLMA Foundation supports the pubs, clubs and social clubs that put on live music across the UK. It runs bndy, a free map of grassroots live music.',
 
   /** The one line that must never be shortened or paraphrased. */
   strapline: 'Keep LIVE Music ALIVE',
