@@ -43,17 +43,17 @@ export const site = {
   themeColor: '#0b0b0b',
 
   /**
-   * The registered company, for the foot of the page. Null shows nothing. A
+   * The registered company, for the foot of the page. A
    * company must show these on its website (Company, LLP and Business Names and
    * Trading Disclosures Regulations 2015, regulation 25).
    */
-  registered: null as null | {
-    /** The exact name on the certificate. */
-    companyName: string;
-    number: string;
-    /** The part of the UK, such as 'England and Wales'. */
-    registeredIn: string;
-    office: string;
+  registered: {
+    companyName: 'Keeping Live Music Alive CIC',
+    number: '17660194',
+    /** The part of the UK. */
+    registeredIn: 'England and Wales',
+    /** From the Companies House register, 31/12/2026. */
+    office: 'Bank Chambers, St. Petersgate, Stockport, SK1 1AR',
   },
 
   /** Domains that 301 to `url`. Documented in DEPLOY.md, enforced in Cloudflare. */

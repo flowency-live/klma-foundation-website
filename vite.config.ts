@@ -7,10 +7,8 @@ import { site } from './src/site.config';
 
 /** What the foot of the page says about the company. */
 function companyLine(): string {
-  const { registered } = site;
-  if (!registered) return '';
-  const { companyName, number, registeredIn, office } = registered;
-  return `<p>${companyName} is a limited company and a community interest company, registered in ${registeredIn}. Company number ${number}. Registered office: ${office}.</p>`;
+  const { companyName, number, registeredIn, office } = site.registered;
+  return `<p>${companyName} is a community interest company limited by guarantee, registered in ${registeredIn}. Company number ${number}. Registered office: ${office}.</p>`;
 }
 
 /** Opens an email that is ready to fill in. */

@@ -23,8 +23,8 @@ scripts/                generate-assets (every build), render-map and render-bra
 
 ## Company details
 
-Fill in `registered` in `src/site.config.ts` to show the company name, number and registered office
-at the foot of the page. A company must show these on its website.
+`registered` in `src/site.config.ts` puts the company name, number and registered office at the foot
+of the page. A company must show these on its website, so change them there if the register changes.
 
 ## Things to know
 
