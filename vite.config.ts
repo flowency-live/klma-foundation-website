@@ -14,13 +14,13 @@ function companyLine(): string {
 /** Opens an email that is ready to fill in. */
 function joinLink(): string {
   const body = [
-    "I'd like to hear what happens next with KLMA Foundation.",
+    "I'd like to hear what happens next with Keeping Live Music Alive CIC.",
     '',
     'Name:',
     'Where you are:',
     'Venue, band or someone who turns up:',
   ].join('\r\n');
-  return `mailto:${site.contactEmail}?subject=${encodeURIComponent('KLMA Foundation')}&amp;body=${encodeURIComponent(body)}`;
+  return `mailto:${site.contactEmail}?subject=${encodeURIComponent('Keeping Live Music Alive CIC')}&amp;body=${encodeURIComponent(body)}`;
 }
 
 const root = path.dirname(fileURLToPath(import.meta.url));

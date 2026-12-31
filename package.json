@@ -3,7 +3,7 @@
   "version": "2.0.0",
   "private": true,
   "type": "module",
-  "description": "The KLMA Foundation website.",
+  "description": "The Keeping Live Music Alive CIC website.",
   "license": "MIT",
   "engines": {
     "node": ">=20"

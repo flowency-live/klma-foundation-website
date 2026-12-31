@@ -11,16 +11,16 @@ export const site = {
   /** Canonical origin. No trailing slash. */
   url: 'https://klma.foundation',
 
-  name: 'KLMA Foundation',
+  name: 'Keeping Live Music Alive CIC',
   shortName: 'KLMA',
 
   /**
    * Used verbatim in <title>, meta description and OG tags.
    * Keep it under ~155 characters so search engines don't truncate it.
    */
-  title: 'KLMA Foundation: Keep LIVE Music ALIVE',
+  title: 'Keeping Live Music Alive CIC',
   description:
-    'KLMA Foundation supports the pubs, clubs and social clubs that put on live music across the UK. It runs bndy, a free map of grassroots live music.',
+    'Keeping Live Music Alive CIC supports the pubs, clubs and social clubs that put on live music across the UK. It runs bndy, a free map of grassroots live music.',
 
   /** The one line that must never be shortened or paraphrased. */
   strapline: 'Keep LIVE Music ALIVE',

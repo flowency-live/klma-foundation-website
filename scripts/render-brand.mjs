@@ -42,7 +42,7 @@ const ogHtml = `<!doctype html><meta charset="utf-8"><style>${BASE}
   p { position: absolute; left: 64px; bottom: 56px; font-size: 38px; letter-spacing: -.02em; }
 </style><img src="${data('map.svg', 'image/svg+xml')}">
 <div class="stamp"><span>Keep <b>LIVE</b></span><span>Music <b>ALIVE</b></span></div>
-<p>KLMA Foundation</p>`;
+<p>Keeping Live Music Alive CIC</p>`;
 
 /** The square icon: a stamped K. */
 const iconHtml = (size) => `<!doctype html><meta charset="utf-8"><style>${BASE}

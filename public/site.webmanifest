@@ -1,7 +1,7 @@
 {
-  "name": "KLMA Foundation",
+  "name": "Keeping Live Music Alive CIC",
   "short_name": "KLMA",
-  "description": "KLMA Foundation supports the pubs, clubs and social clubs that put on live music across the UK. It runs bndy, a free map of grassroots live music.",
+  "description": "Keeping Live Music Alive CIC supports the pubs, clubs and social clubs that put on live music across the UK. It runs bndy, a free map of grassroots live music.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0b0b0b",

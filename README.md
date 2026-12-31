@@ -1,6 +1,6 @@
-# KLMA Foundation website
+# Keeping Live Music Alive CIC website
 
-One page. It says what KLMA Foundation is for, links to bndy, and asks people to get in touch.
+One page. It says what Keeping Live Music Alive CIC is for, links to bndy, and asks people to get in touch.
 
 **Live:** https://klma.foundation
 **Deploying it:** see [DEPLOY.md](./DEPLOY.md)
